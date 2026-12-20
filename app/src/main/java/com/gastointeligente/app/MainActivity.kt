@@ -235,17 +235,16 @@ class MainActivity : FragmentActivity() {
     private val geolocation: WebGeolocation = WebGeolocation(
         currentPage = { webViewRef?.url },
         hasPermission = {
-            ContextCompat.checkSelfPermission(this, Manifest.permission.ACCESS_COARSE_LOCATION) == PackageManager.PERMISSION_GRANTED ||
-                ContextCompat.checkSelfPermission(this, Manifest.permission.ACCESS_FINE_LOCATION) == PackageManager.PERMISSION_GRANTED
+            ContextCompat.checkSelfPermission(this, Manifest.permission.ACCESS_COARSE_LOCATION) == PackageManager.PERMISSION_GRANTED
         },
         requestPermission = {
-            locationPermissionLauncher.launch(arrayOf(Manifest.permission.ACCESS_COARSE_LOCATION, Manifest.permission.ACCESS_FINE_LOCATION))
+            locationPermissionLauncher.launch(Manifest.permission.ACCESS_COARSE_LOCATION)
         },
     )
 
     private val locationPermissionLauncher =
-        registerForActivityResult(ActivityResultContracts.RequestMultiplePermissions()) { result ->
-            geolocation.complete(result[Manifest.permission.ACCESS_COARSE_LOCATION] == true || result[Manifest.permission.ACCESS_FINE_LOCATION] == true)
+        registerForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
+            geolocation.complete(granted)
         }
 
     private var filePathCallback: ValueCallback<Array<Uri>>? = null
