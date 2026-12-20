@@ -9,9 +9,8 @@
     <!-- Permissão para verificar conexão -->
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
 
-    <!-- Solicitada apenas quando o site busca mercados próximos. -->
+    <!-- Busca pontual de mercados próximos: localização aproximada, sem rastreamento. -->
     <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
-    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
     <uses-feature android:name="android.hardware.location" android:required="false" />
 
     <!-- Permissão para câmera: leitura de código de barras, QR Code e fotos -->
